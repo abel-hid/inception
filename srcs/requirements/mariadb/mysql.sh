@@ -6,15 +6,20 @@ service mysql start
 # Wait for MariaDB to start
 sleep 5
 
-# Create database and user
-mysql -e "CREATE DATABASE wordpress;"
-mysql -e "CREATE USER 'abel-hid'@'%' IDENTIFIED BY '';"
-mysql -e "GRANT ALL PRIVILEGES ON wordpress.* TO 'abel-hid'@'%';"
-mysql -e "FLUSH PRIVILEGES;"
+# Set root password if not set
+if [ -z "$(mysql -u root -sse "SELECT user FROM mysql.user WHERE user='root'")" ]; then
+    mysql -u root -e "ALTER USER 'root'@'localhost' IDENTIFIED BY '';"
+fi
 
-mysql -e "ALTER USER 'root'@'localhost' IDENTIFIED BY '';"
+# Create database and user
+mysql -u root -p"" -e "CREATE DATABASE IF NOT EXISTS wordpress;"
+mysql -u root -p"" -e "CREATE USER IF NOT EXISTS 'abel-hid'@'%' IDENTIFIED BY '';"
+mysql -u root -p"" -e "GRANT ALL PRIVILEGES ON wordpress.* TO 'abel-hid'@'%';"
+mysql -u root -p"" -e "FLUSH PRIVILEGES;"
+
 # Stop MariaDB service
 service mysql stop
 
 # Keep container running
+echo "MariaDB: Setup completed!"
 mysqld
