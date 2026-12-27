@@ -60,7 +60,7 @@ inception/
 ├── Makefile                         # Build / run / clean commands
 ├── README.md
 └── srcs/
-    ├── .env                         # Credentials and configuration (not hard-coded in Dockerfiles)
+    ├── example.env                  # Empty template: copy it to .env and fill it in
     ├── docker-compose.yml           # Services, network and volumes
     └── requirements/
         ├── mariadb/
@@ -183,7 +183,7 @@ The host folders are created by `make init`. The `wp` volume is shared: WordPres
 
 ## Environment Variables
 
-All credentials live in [srcs/.env](srcs/.env) and are loaded into every container with `env_file: .env`. Nothing secret is written in the Dockerfiles.
+All credentials live in `srcs/.env`, which is not committed. [srcs/example.env](srcs/example.env) lists the variables to fill in. They are loaded into every container with `env_file: .env`. Nothing secret is written in the Dockerfiles.
 
 | Variable | Used by | Description |
 |---|---|---|
@@ -241,9 +241,13 @@ Add this line to `/etc/hosts`:
 127.0.0.1   abel-hid.42.fr
 ```
 
-### 2. Fill in `srcs/.env`
+### 2. Create `srcs/.env`
 
-Set your own passwords (see [Environment Variables](#environment-variables)).
+```bash
+cp srcs/example.env srcs/.env
+```
+
+Then set every value, with your own passwords (see [Environment Variables](#environment-variables)).
 
 ### 3. Build and run
 
